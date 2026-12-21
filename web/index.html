@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twiggy Genie</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ctext y=%2226%22 font-size=%2226%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Auth -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-card">
+      <div class="brand big"><span class="leaf">✦</span> Twiggy <em>Genie</em></div>
+      <p class="muted">Order food by just saying what you want. Genie respects your diet, allergies and budget, and never orders without your yes.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="signup">Sign up</button>
+      </div>
+      <form id="login-form" class="form">
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password" /></label>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+      <form id="signup-form" class="form hidden">
+        <div class="row2">
+          <label>Name<input name="name" required /></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        </div>
+        <label>Password <span class="muted">(8+ characters)</span><input name="password" type="password" minlength="8" required autocomplete="new-password" /></label>
+        <div class="row2">
+          <label>City<select name="city" class="city-select"></select></label>
+          <label>Diet<select name="diet">
+            <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+          </select></label>
+        </div>
+        <label>Delivery address<input name="address" placeholder="Flat, street, area" /></label>
+        <fieldset class="allergens"><legend>Allergies</legend><div class="allergen-boxes"></div></fieldset>
+        <label>Default budget (₹)<input name="default_budget" type="number" min="50" step="10" placeholder="e.g. 500" /></label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+      <p id="auth-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="leaf">✦</span> Twiggy <em>Genie</em></div>
+      <div class="top-actions">
+        <span id="agent-badge" class="badge"></span>
+        <button id="connect-btn" class="btn ghost">Use from Claude / Cursor</button>
+        <button id="profile-btn" class="btn ghost"><span id="profile-chip"></span></button>
+        <button id="logout-btn" class="btn ghost">Log out</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat">
+        <div id="messages" class="messages">
+          <div class="welcome">
+            <h1>What are you craving?</h1>
+            <p class="muted">Try one of these, or just type.</p>
+            <div class="suggestions">
+              <button class="chip-btn">Something spicy under ₹300 that arrives in 30 minutes</button>
+              <button class="chip-btn">Get me a light lunch</button>
+              <button class="chip-btn">Chicken biryani for two</button>
+              <button class="chip-btn">A dessert under ₹150</button>
+              <button class="chip-btn">My usual</button>
+            </div>
+          </div>
+        </div>
+        <form id="composer" class="composer">
+          <input id="input" autocomplete="off" placeholder="Ask Genie… e.g. “make it two” or “swap the paneer for something less spicy”" />
+          <button id="send" class="btn primary" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <div class="panel">
+          <div class="panel-head"><h2>Cart</h2><button id="clear-cart" class="link">Clear</button></div>
+          <div id="cart" class="cart"><p class="muted">Your cart is empty.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Orders</h2><span class="live-dot" title="Live updates"></span></div>
+          <div id="orders" class="orders"><p class="muted">No orders yet.</p></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Profile dialog -->
+  <dialog id="profile-dialog">
+    <form id="profile-form" class="form" method="dialog">
+      <h2>Your profile</h2>
+      <p class="muted small">Genie and every connected assistant use these. Allergies and diet are enforced by the server.</p>
+      <div class="row2">
+        <label>Name<input name="name" /></label>
+        <label>City<select name="city" class="city-select"></select></label>
+      </div>
+      <label>Delivery address<input name="address" /></label>
+      <div class="row2">
+        <label>Diet<select name="diet">
+          <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+          <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+        </select></label>
+        <label>Default budget (₹)<input name="default_budget" type="number" min="0" step="10" /></label>
+      </div>
+      <fieldset class="allergens"><legend>Allergies</legend><div class="allergen-boxes"></div></fieldset>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button id="save-profile" class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Connect dialog -->
+  <dialog id="connect-dialog">
+    <div class="form">
+      <h2>Order from any MCP assistant</h2>
+      <p class="muted small">Twiggy is a remote MCP server (Streamable HTTP). Point Claude Desktop, Cursor or MCP Inspector at it with your personal token.</p>
+      <label>MCP endpoint<input id="mcp-url" readonly /></label>
+      <label>Your token <span class="muted">(treat like a password)</span><input id="mcp-token" readonly placeholder="Click “Create token”" /></label>
+      <button id="make-token" class="btn ghost">Create token</button>
+      <label>Claude Desktop / Cursor config</label>
+      <pre id="mcp-config" class="code"></pre>
+      <div class="dialog-actions"><button class="btn primary" onclick="this.closest('dialog').close()">Done</button></div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
