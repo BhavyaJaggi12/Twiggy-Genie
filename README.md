@@ -193,6 +193,8 @@ failures: "from the best one" read as a restaurant, a quantity lost after a clar
 not recognised, and non-dessert alternatives offered for rasmalai. I fixed each one and kept the first-run results file
 (`latest-rules-heldout-firstrun.json`) as the record.
 
+**LLM batch 1 (intents 1–8), intent #4 (*"something nice"*):** The LLM asked a clarifying question with 3 concrete options, but placed the question before the bulleted list so the reply ended with `")"` instead of `"?"`. Because `llm_agent.py` detects clarifying turns with `endswith("?")`, `asked_clarification` evaluated to `false`. I updated the `ASK` instruction in `app/agent/llm_agent.py` (`SYSTEM`) to put the options first and end the reply with the question (`"?"`). *(To be re-verified on Day 3.)*
+
 ## Feature status
 
 | Feature | Status |
