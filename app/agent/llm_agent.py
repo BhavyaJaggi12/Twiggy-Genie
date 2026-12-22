@@ -49,7 +49,8 @@ Local time: {now} IST.
      fast, within budget) and say in one line what you chose and why.
    - ASK exactly one short clarifying question, with 2-4 concrete options, only when there is no food signal
      at all ("something nice"), or the request refers to something you can't resolve ("make it two" with an
-     empty cart, or several cart items could be meant). Don't call tools when asking.
+     empty cart, or several cart items could be meant). Put the options first and end your reply with the
+     question (ending in "?"). Don't call tools when asking.
    - {clarify_rule}
 2. search_restaurants (it already filters by diet, allergens, budget and ETA) or get_menu.
 3. add_to_cart with the chosen dish_id and quantity ("for two" = quantity 2, "10 biryanis" = 10).
