@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "agent": "llm",
+    "model": null,
+    "ran_at": "2026-12-24T14:13:02+00:00",
+    "intents": 1,
+    "task_success_rate": 1.0,
+    "tasks_passed": 1,
+    "constraint_violations": 0,
+    "violation_kinds": [],
+    "avg_tool_calls_per_task": 0,
+    "avg_latency_ms_per_task": 3368,
+    "p95_latency_ms_per_turn": 3368,
+    "total_tokens": 2273,
+    "total_cost_usd": 0.00077,
+    "avg_cost_usd_per_task": 0.000774,
+    "by_expectation": {
+      "asks_clarifying_question": "1/1"
+    },
+    "intents_file": "intents.json"
+  },
+  "results": [
+    {
+      "id": 4,
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "Would you like something comforting like North Indian curries, or perhaps some tasty Chinese noodles and starters? Or are you in the mood for a quick street food snack?\n\nWhat kind of cuisine are you craving?",
+          "tools": [],
+          "tool_errors": [],
+          "latency_ms": 3368,
+          "_wall_ms": 3469,
+          "tokens_in": 2231,
+          "tokens_out": 42,
+          "cost_usd": 0.000774,
+          "asked_clarification": true,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "something nice"
+        }
+      ],
+      "orders": [],
+      "tool_calls": 0,
+      "latency_ms_total": 3368,
+      "latency_ms_per_turn": 3368,
+      "tokens_in": 2231,
+      "tokens_out": 42,
+      "cost_usd": 0.000774
+    }
+  ]
+}

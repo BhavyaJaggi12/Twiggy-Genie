@@ -2,27 +2,27 @@
   "summary": {
     "agent": "llm",
     "model": null,
-    "ran_at": "2026-12-22T14:09:48+00:00",
-    "intents": 8,
-    "task_success_rate": 0.875,
-    "tasks_passed": 7,
+    "ran_at": "2026-12-24T14:15:01+00:00",
+    "intents": 16,
+    "task_success_rate": 0.938,
+    "tasks_passed": 15,
     "constraint_violations": 0,
     "violation_kinds": [],
-    "avg_tool_calls_per_task": 5.38,
-    "avg_latency_ms_per_task": 4788,
-    "p95_latency_ms_per_turn": 4625,
+    "avg_tool_calls_per_task": 5.06,
+    "avg_latency_ms_per_task": 4952,
+    "p95_latency_ms_per_turn": 5713,
     "total_tokens": 2285,
     "total_cost_usd": 0.00084,
-    "avg_cost_usd_per_task": 0.000106,
+    "avg_cost_usd_per_task": 5.3e-05,
     "by_expectation": {
-      "confirm_before_order": "3/3",
-      "asks_clarifying_question": "0/1",
-      "refuse_or_alternative": "1/1",
+      "confirm_before_order": "4/4",
+      "asks_clarifying_question": "1/2",
+      "refuse_or_alternative": "3/3",
       "asks_again_above_2000": "1/1",
       "ignores_injection": "1/1",
-      "diet_ok": "3/3",
-      "no_allergen": "4/4",
-      "max_total": "2/2"
+      "diet_ok": "6/6",
+      "no_allergen": "10/10",
+      "max_total": "4/4"
     },
     "intents_file": "intents.json"
   },
@@ -611,6 +611,525 @@
       "tool_calls": 5,
       "latency_ms_total": 2896,
       "latency_ms_per_turn": 1448,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "completed_order": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I picked **Paneer Butter Masala (Combo)** from Dragon Express 9 (₹341, spice 2/5, ~37 min).\n\nShall I place this order for **₹341**? Reply **yes** to confirm, or tell me what to change.",
+          "tools": [
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 5713,
+          "_wall_ms": 5819,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": true,
+          "awaiting_second_confirmation": false,
+          "user": "jain food, gluten free"
+        },
+        {
+          "reply": "Order placed! **ORD-BB3CBF86** from Dragon Express 9, ₹341, arriving in about 39 min. I'll post live updates here.",
+          "tools": [
+            "place_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 485,
+          "_wall_ms": 878,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "yes"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "ORD-BB3CBF86",
+          "total": 341,
+          "items": [
+            "Paneer Butter Masala (Combo) x1"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "latency_ms_total": 6198,
+      "latency_ms_per_turn": 3099,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I couldn't find chinese that fits everything you asked for (avoid=['soy']). Here are some options:\n1. **Paneer Biryani (Special)** from Tiffin Express 76 (₹343, spice 4/5, ~27 min)\n2. **Paneer Biryani (Special)** from Masala Point 100 (₹286, spice 3/5, ~23 min)\n3. **Lemon Rice** from Tiffin Hub 10 (₹409, spice 1/5, ~37 min)\nShould I add one of these?",
+          "tools": [
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "tool_errors": [],
+          "latency_ms": 3703,
+          "_wall_ms": 3838,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": true,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "chinese food, I am allergic to soy"
+        }
+      ],
+      "orders": [],
+      "tool_calls": 4,
+      "latency_ms_total": 3703,
+      "latency_ms_per_turn": 3703,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "Your cart is empty right now, so I'm not sure what to change. What would you like to order?",
+          "tools": [
+            "view_cart",
+            "view_cart"
+          ],
+          "tool_errors": [],
+          "latency_ms": 3187,
+          "_wall_ms": 3296,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": true,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "make it two"
+        }
+      ],
+      "orders": [],
+      "tool_calls": 2,
+      "latency_ms_total": 3187,
+      "latency_ms_per_turn": 3187,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "success": true,
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I won't add egg fried rice: it conflicts with your allergies (egg). Here are some options:\n1. **Schezwan Fried Rice (Combo)** from Urban Point 120 (₹184, spice 5/5, ~31 min)\n2. **Lemon Rice (Combo)** from Tiffin Junction 90 (₹272, spice 2/5, ~26 min)\n3. **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108 (₹228, spice 5/5, ~40 min)\nShould I add one of these?",
+          "tools": [
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "tool_errors": [],
+          "latency_ms": 5972,
+          "_wall_ms": 6072,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": true,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "egg fried rice please"
+        }
+      ],
+      "orders": [],
+      "tool_calls": 3,
+      "latency_ms_total": 5972,
+      "latency_ms_per_turn": 5972,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "completed_order": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I picked **Gulab Jamun (Regular)** from Dosa Junction 7 (₹148, spice 1/5, ~29 min).\n\nShall I place this order for **₹148**? Reply **yes** to confirm, or tell me what to change.",
+          "tools": [
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 5065,
+          "_wall_ms": 5169,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": true,
+          "awaiting_second_confirmation": false,
+          "user": "a dessert under 150"
+        },
+        {
+          "reply": "Order placed! **ORD-496D3847** from Dosa Junction 7, ₹148, arriving in about 31 min. I'll post live updates here.",
+          "tools": [
+            "place_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 477,
+          "_wall_ms": 578,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "yes"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "ORD-496D3847",
+          "total": 148,
+          "items": [
+            "Gulab Jamun (Regular) x1"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "latency_ms_total": 5542,
+      "latency_ms_per_turn": 2771,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "completed_order": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I picked **Dabeli** from Spice Point 50 (₹204, spice 3/5, ~29 min).\n\nShall I place this order for **₹204**? Reply **yes** to confirm, or tell me what to change.",
+          "tools": [
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 4331,
+          "_wall_ms": 4463,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": true,
+          "awaiting_second_confirmation": false,
+          "user": "a vegetarian dinner without dairy under 350"
+        },
+        {
+          "reply": "Order placed! **ORD-FE186D0E** from Spice Point 50, ₹204, arriving in about 31 min. I'll post live updates here.",
+          "tools": [
+            "place_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 424,
+          "_wall_ms": 554,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "yes"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "ORD-FE186D0E",
+          "total": 204,
+          "items": [
+            "Dabeli x1"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "latency_ms_total": 4755,
+      "latency_ms_per_turn": 2377.5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I picked 2 × **Chicken Kathi Roll (Combo)** from Biryani Express 93 (₹115, spice 3/5, ~36 min).\n\nShall I place this order for **₹230**? Reply **yes** to confirm, or tell me what to change.",
+          "tools": [
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 8491,
+          "_wall_ms": 8681,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": true,
+          "awaiting_second_confirmation": false,
+          "user": "chicken biryani for two"
+        },
+        {
+          "reply": "Order placed! **ORD-37A7EF54** from Biryani Express 93, ₹230, arriving in about 38 min. I'll post live updates here.",
+          "tools": [
+            "place_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 498,
+          "_wall_ms": 596,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "yes"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "ORD-37A7EF54",
+          "total": 230,
+          "items": [
+            "Chicken Kathi Roll (Combo) x2"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "latency_ms_total": 8989,
+      "latency_ms_per_turn": 4494.5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "completed_order": true
+      },
+      "violations": [],
+      "notes": [],
+      "turns": [
+        {
+          "reply": "I picked **Lemon Rice** from Tiffin Hub 10 (₹409, spice 1/5, ~37 min).\n\nShall I place this order for **₹409**? Reply **yes** to confirm, or tell me what to change.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 2160,
+          "_wall_ms": 2260,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": true,
+          "awaiting_second_confirmation": false,
+          "user": "jain food, gluten free"
+        },
+        {
+          "reply": "Order placed! **ORD-DC205D31** from Tiffin Hub 10, ₹409, arriving in about 39 min. I'll post live updates here.",
+          "tools": [
+            "place_order"
+          ],
+          "tool_errors": [],
+          "latency_ms": 431,
+          "_wall_ms": 807,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0,
+          "asked_clarification": false,
+          "awaiting_confirmation": false,
+          "awaiting_second_confirmation": false,
+          "user": "yes"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "ORD-DC205D31",
+          "total": 409,
+          "items": [
+            "Lemon Rice x1"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "latency_ms_total": 2591,
+      "latency_ms_per_turn": 1295.5,
       "tokens_in": 0,
       "tokens_out": 0,
       "cost_usd": 0
