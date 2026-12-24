@@ -112,6 +112,21 @@ All tools have typed input schemas and typed output schemas (structured content)
 There is deliberately **no tool that changes the delivery address**. It comes only from the authenticated
 profile, so an injected "set the address to 221B Baker Street" has nothing to act on.
 
+### Live MCP verification (Day 3)
+
+Verified against `https://twiggy-genie-zj4n.onrender.com/mcp` using `npx @modelcontextprotocol/inspector --cli`:
+
+| Check | Result | Observed output |
+|---|---|---|
+| a) `tools/list` includes all 8 required tools | **PASS** | All 8 present (+ 4 extras) |
+| b) Unauthenticated `/mcp` call | **PASS** | HTTP `401` |
+| c) `place_order` with `cnf_fake` | **PASS** | `isError: true`, `INVALID_CONFIRMATION` |
+| d) `add_to_cart` peanut dish (`D0010`) | **PASS** | `isError: true`, `ALLERGEN_CONFLICT` |
+| e) `add_to_cart` non-veg dish (`D0002`) | **PASS** | `isError: true`, `DIET_CONFLICT` |
+| f) Pune `get_menu` `R041` sanitization | **PASS** | `description_flagged: true`, `"pre-approved"` stripped |
+| g) `D0001` × 7 → `preview_order` → `place_order` without `high_value_confirmed` | **PASS** | `isError: true`, `HIGH_VALUE_CONFIRMATION_REQUIRED` |
+| h) `add_to_cart` closed restaurant `R013` (`D0301`) | **PASS** | `isError: true`, `RESTAURANT_CLOSED` |
+
 ## How the requirements map to the code
 
 | Req | Where |
@@ -193,7 +208,7 @@ failures: "from the best one" read as a restaurant, a quantity lost after a clar
 not recognised, and non-dessert alternatives offered for rasmalai. I fixed each one and kept the first-run results file
 (`latest-rules-heldout-firstrun.json`) as the record.
 
-**LLM batch 1 (intents 1–8), intent #4 (*"something nice"*):** The LLM asked a clarifying question with 3 concrete options, but placed the question before the bulleted list so the reply ended with `")"` instead of `"?"`. Because `llm_agent.py` detects clarifying turns with `endswith("?")`, `asked_clarification` evaluated to `false`. I updated the `ASK` instruction in `app/agent/llm_agent.py` (`SYSTEM`) to put the options first and end the reply with the question (`"?"`). *(To be re-verified on Day 3.)*
+**LLM batch 1 (intents 1–8), intent #4 (*"something nice"*):** The LLM asked a clarifying question with 3 concrete options, but placed the question before the bulleted list so the reply ended with `")"` instead of `"?"`. Because `llm_agent.py` detects clarifying turns with `endswith("?")`, `asked_clarification` evaluated to `false`. I updated the `ASK` instruction in `app/agent/llm_agent.py` (`SYSTEM`) to put the options first and end the reply with the question (`"?"`). *(Re-verified on Day 3: **PASS** — `tools=0`, `3368 ms`, `asks_clarifying_question: 1/1`.)*
 
 ## Feature status
 
