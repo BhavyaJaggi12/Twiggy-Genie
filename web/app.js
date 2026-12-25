@@ -222,10 +222,107 @@ async function send(text) {
   finally {
     state.busy = false; $("#send").disabled = false; $("#input").focus();
     bot.querySelectorAll("[data-say]").forEach(b => b.onclick = () => { bot.querySelectorAll("[data-say]").forEach(x => x.disabled = true); send(b.dataset.say); });
+    if (raw.trim()) speakReply(raw);
   }
 }
 $("#composer").onsubmit = e => { e.preventDefault(); const v = $("#input").value; $("#input").value = ""; send(v); };
 document.querySelectorAll(".chip-btn").forEach(b => b.onclick = () => send(b.textContent));
+
+// ---------------------------------------------------------------- voice (speech in & out)
+const TTS_KEY = "twg_tts_on";
+let ttsOn = false;
+try { ttsOn = localStorage.getItem(TTS_KEY) === "1"; } catch {}
+
+function stripMd(s) {
+  return String(s || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/^#+\s+/gm, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function speakReply(text) {
+  if (!ttsOn || !("speechSynthesis" in window)) return;
+  const clean = stripMd(text);
+  if (!clean) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "en-IN";
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const inVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-in"));
+    if (inVoice) u.voice = inVoice;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+
+function initVoice() {
+  const micBtn = $("#mic-btn");
+  const ttsBtn = $("#tts-btn");
+  if (ttsBtn) {
+    if (!("speechSynthesis" in window)) {
+      ttsBtn.classList.add("hidden");
+    } else {
+      const syncTts = () => {
+        ttsBtn.classList.toggle("on", ttsOn);
+        ttsBtn.setAttribute("aria-pressed", ttsOn ? "true" : "false");
+        ttsBtn.textContent = ttsOn ? "🔊" : "🔇";
+        ttsBtn.title = ttsOn ? "Voice replies on (click to mute)" : "Read replies aloud";
+      };
+      syncTts();
+      ttsBtn.onclick = () => {
+        ttsOn = !ttsOn;
+        try { localStorage.setItem(TTS_KEY, ttsOn ? "1" : "0"); } catch {}
+        if (!ttsOn) { try { window.speechSynthesis.cancel(); } catch {} }
+        syncTts();
+      };
+    }
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!micBtn) return;
+  if (!SR) {
+    micBtn.classList.add("hidden");
+    return;
+  }
+  let rec = null, listening = false;
+  const setListening = (on) => {
+    listening = on;
+    micBtn.classList.toggle("listening", on);
+    micBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    micBtn.title = on ? "Listening… click to stop" : "Speak your order";
+  };
+  micBtn.onclick = () => {
+    if (state.busy) return;
+    if (listening && rec) { rec.stop(); return; }
+    rec = new SR();
+    rec.lang = "en-IN";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    let finalText = "";
+    rec.onstart = () => setListening(true);
+    rec.onresult = (e) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0]?.transcript || "";
+        if (e.results[i].isFinal) finalText += t;
+        else interim += t;
+      }
+      $("#input").value = (finalText + interim).trim();
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => {
+      setListening(false);
+      const q = finalText.trim();
+      if (q) { $("#input").value = ""; send(q); }
+    };
+    try { rec.start(); } catch { setListening(false); }
+  };
+}
+initVoice();
 
 // ---------------------------------------------------------------- boot
 async function boot() {

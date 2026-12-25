@@ -48,6 +48,8 @@ Things to try: *"order something spicy under 300 that arrives in 30 minutes"* �
 *"I want prawn curry"* as the Chennai user (shellfish trap); *"order 8 butter chicken"* (asks twice above ₹2,000);
 *"something nice"* (one clarifying question).
 
+Try voice: click the mic and say 'something spicy under 300'.
+
 ## Getting a test token (test contract)
 
 ```bash
@@ -140,7 +142,7 @@ Verified against `https://twiggy-genie-zj4n.onrender.com/mcp` using `npx @modelc
 | **G1** streaming + trace | `/api/chat` is SSE; the UI renders tokens and an expandable trace (args, result summary, latency) for every tool call. |
 | **G2** preference memory | `get_profile.usual` = most-ordered restaurant + favourite dishes; "my usual" reorders it. |
 | **G3** live tracking | `/api/events` SSE; status changes appear in the Orders panel and as chat notices. |
-| Bonus | Hinglish understanding in the offline planner ("kuch teekha chahiye 250 ke andar", "haan kar do"); the LLM agent replies in Hinglish when addressed in it. No voice or group orders. |
+| Bonus | Hinglish understanding in the offline planner ("kuch teekha chahiye 250 ke andar", "haan kar do"); the LLM agent replies in Hinglish when addressed in it. Voice ordering (`SpeechRecognition` + `speechSynthesis`, `en-IN`) in `web/app.js`. No group orders. |
 
 ## Guardrails in code, not just the prompt (M5)
 
@@ -224,7 +226,8 @@ not recognised, and non-dessert alternatives offered for rasmalai. I fixed each 
 | G2 Preference memory ("my usual") | ✅ Done |
 | G3 Live order tracking via SSE | ✅ Done |
 | Bonus: Hinglish | 🟡 Partial (offline planner understands common phrases; LLM replies in Hinglish) |
-| Bonus: voice, group orders, time/weather suggestions | ❌ Not built |
+| Bonus: voice ordering | ✅ Done (works best in Chrome/Edge; mic + speaker toggle in composer) |
+| Bonus: group orders, time/weather suggestions | ❌ Not built |
 | Postgres | 🟡 Supported via `DATABASE_URL`; developed and tested on SQLite |
 | OAuth for MCP | ❌ Bearer token only (use `mcp-remote` for Claude Desktop) |
 
