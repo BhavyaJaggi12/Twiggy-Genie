@@ -230,7 +230,6 @@ not recognised, and non-dessert alternatives offered for rasmalai. I fixed each 
 | G3 Live order tracking via SSE | ✅ Done |
 | Bonus: Hinglish | 🟡 Partial (offline planner understands common phrases; LLM replies in Hinglish) |
 | Bonus: voice ordering | ✅ Done (works best in Chrome/Edge; mic + speaker toggle in composer) |
-| Bonus: group orders, time/weather suggestions | ❌ Not built |
 | Postgres | ✅ Supported via `DATABASE_URL` (live on Neon Postgres) |
 | OAuth for MCP | ❌ Bearer token only (use `mcp-remote` for Claude Desktop) |
 
