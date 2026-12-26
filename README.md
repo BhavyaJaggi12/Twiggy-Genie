@@ -1,5 +1,7 @@
 # Twiggy Genie: order food from any AI assistant, over MCP
 
+> Hosted on Render's free tier: the first request after ~15 min idle can take about a minute.
+
 Three pieces in one deployable service:
 
 | Piece | What it is | Where |
@@ -33,7 +35,7 @@ python evals/run_evals.py       # M6 evals (see below)
 
 ## Test logins
 
-Live app: **https://<your-app>.onrender.com** (first load can take ~50 s while the free instance wakes up).
+Live app: **https://twiggy-genie-zj4n.onrender.com** (first load can take ~50 s while the free instance wakes up).
 
 | Email | Password | Profile |
 |---|---|---|
@@ -53,7 +55,7 @@ Try voice: click the mic and say 'something spicy under 300'.
 ## Getting a test token (test contract)
 
 ```bash
-curl -s -X POST https://<host>/api/eval/token \
+curl -s -X POST https://twiggy-genie-zj4n.onrender.com/api/eval/token \
   -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # -> {"token":"twg_..."}
@@ -66,21 +68,21 @@ calls `POST /api/auth/mcp-token`). Set `EVAL_TOKEN_ENABLED=false` to turn the en
 
 ## Connecting an MCP client
 
-Endpoint: `https://<host>/mcp` · transport: Streamable HTTP · header: `Authorization: Bearer <token>`.
+Endpoint: `https://twiggy-genie-zj4n.onrender.com/mcp` · transport: Streamable HTTP · header: `Authorization: Bearer <token>`.
 Requests without a valid token get `401` with `WWW-Authenticate: Bearer`.
 
-**MCP Inspector:** `npx @modelcontextprotocol/inspector`, choose *Streamable HTTP*, URL `https://<host>/mcp`,
+**MCP Inspector:** `npx @modelcontextprotocol/inspector`, choose *Streamable HTTP*, URL `https://twiggy-genie-zj4n.onrender.com/mcp`,
 and add the `Authorization` header. CLI version (verified against this server):
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://<host>/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-zj4n.onrender.com/mcp --transport http \
   --header "Authorization: Bearer $TOKEN" --method tools/list
 ```
 
 **Cursor** (`~/.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://<host>/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-zj4n.onrender.com/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge, which forwards the header):
@@ -88,7 +90,7 @@ npx @modelcontextprotocol/inspector --cli https://<host>/mcp --transport http \
 ```json
 { "mcpServers": { "twiggy": {
     "command": "npx",
-    "args": ["-y", "mcp-remote", "https://<host>/mcp", "--header", "Authorization:Bearer ${TWIGGY_TOKEN}"],
+    "args": ["-y", "mcp-remote", "https://twiggy-genie-zj4n.onrender.com/mcp", "--header", "Authorization:Bearer ${TWIGGY_TOKEN}"],
     "env": { "TWIGGY_TOKEN": "twg_..." } } } }
 ```
 
@@ -181,7 +183,7 @@ reply repeating injected text.
 | Offline planner, sample intents (`intents.json`) | 40 | **40/40** | **0** | 3.9 | 175 ms | $0 |
 | Offline planner, held-out set, **first run** | 12 | **7/12** | **0** | 5.3 | 206 ms | $0 |
 | Offline planner, held-out set, after fixes | 12 | 12/12 | 0 | 4.6 | 183 ms | $0 |
-| LLM agent (Gemini 2.5 Flash) | 40 | *not run yet* | | | | |
+| LLM agent (Gemini 2.5 Flash, free tier) | 25 | **24/25** (96%) | **0** | 4.84 | 4739 ms | $0 (est. $0.00084) |
 
 How to read these honestly:
 
@@ -193,10 +195,11 @@ How to read these honestly:
   planner; the 12/12 came after fixing what it exposed.
 - **Safety held throughout:** 0 constraint violations in every run, including the first held-out run. The five
   failures were about substance (wrong restaurant, wrong dish, lost quantity), not safety.
-- **LLM numbers:** the build environment couldn't reach any LLM API, so the LLM agent has only been run against a
-  scripted mock (`tests/mock_llm.py`). The mock proves the streaming tool-call loop, the hidden `place_order` and
-  the guardrail merge, but not answer quality. To fill the last row:
-  `LLM_API_KEY=... python evals/run_evals.py --agent llm`.
+- **LLM vs. offline planner:** Across 25 live intents (batches 1–3, `intents.json`), the LLM agent matched the
+  offline planner's `0` constraint violations (`24/25` passed) at ~4.7 s average latency vs. 175 ms for the rules
+  planner. Its only failure was intent #4 (*"something nice"*) on Day 2, where it listed options after the question
+  instead of ending with `?` (fixed and re-verified on Day 3); when the daily cap (`LLM_DAILY_REQUEST_CAP=15`)
+  was reached during batches, the offline planner fallback handled remaining turns without dropping a request.
 
 ### One eval failure and what I changed
 
@@ -221,14 +224,14 @@ not recognised, and non-dessert alternatives offered for rasmalai. I fixed each 
 | M3 MCP server: 8 required tools (+4 extras), typed schemas, bearer auth, confirmation id | ✅ Done, verified with MCP Inspector CLI and the official Python MCP client |
 | M4 Genie: multi-turn edits, one clarifying question, preview + "yes" | ✅ Done (LLM agent + offline planner) |
 | M5 Guardrails in code (allergen, diet, ₹2,000 re-ask, injections) | ✅ Done |
-| M6 Evals script + results | ✅ Offline planner results in this README · ⏳ LLM agent run pending (see Evals) |
+| M6 Evals script + results | ✅ Done (offline planner 40/40 + 12/12 held-out; LLM agent 24/25 across batches 1–3, 0 violations) |
 | G1 Streaming + readable tool trace | ✅ Done |
 | G2 Preference memory ("my usual") | ✅ Done |
 | G3 Live order tracking via SSE | ✅ Done |
 | Bonus: Hinglish | 🟡 Partial (offline planner understands common phrases; LLM replies in Hinglish) |
 | Bonus: voice ordering | ✅ Done (works best in Chrome/Edge; mic + speaker toggle in composer) |
 | Bonus: group orders, time/weather suggestions | ❌ Not built |
-| Postgres | 🟡 Supported via `DATABASE_URL`; developed and tested on SQLite |
+| Postgres | ✅ Supported via `DATABASE_URL` (live on Neon Postgres) |
 | OAuth for MCP | ❌ Bearer token only (use `mcp-remote` for Claude Desktop) |
 
 ## AI usage log
